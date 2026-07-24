@@ -1,0 +1,17 @@
+.emergency-banner { background: var(--color-accent); color: #1F2937; }
+.emergency-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  flex-wrap: wrap;
+}
+.emergency-inner p { display: flex; align-items: center; gap: 10px; color: #1F2937; font-weight: 700; font-size: 0.88rem; }
+.emergency-call {
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}

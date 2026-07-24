@@ -1,0 +1,14 @@
+.faq-accordion { display: flex; flex-direction: column; gap: 12px; }
+.faq-item { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; }
+.faq-question {
+  width: 100%;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 22px;
+  background: none; border: none;
+  font-weight: 700; font-size: 0.96rem; color: var(--color-text);
+  text-align: left;
+}
+.faq-chevron { transition: transform 0.3s ease; color: var(--color-primary); }
+.faq-chevron.open { transform: rotate(180deg); }
+.faq-answer { padding: 0 22px; overflow: hidden; }
+.faq-answer p { padding-bottom: 20px; font-size: 0.9rem; }

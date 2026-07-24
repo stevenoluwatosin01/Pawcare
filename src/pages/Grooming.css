@@ -1,0 +1,44 @@
+.pkg-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 40px 30px;
+  text-align: center;
+  position: relative;
+  transition: transform var(--transition);
+}
+.pkg-card:hover { transform: translateY(-6px); }
+.pkg-card.highlight { border: 2px solid var(--color-accent); box-shadow: var(--shadow-lift); }
+.pkg-badge {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--color-accent); color: #1F2937;
+  padding: 6px 16px; border-radius: var(--radius-pill);
+  font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+}
+.pkg-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+.pkg-price { font-family: var(--font-display); font-size: 2.4rem; color: var(--color-primary); font-weight: 700; margin-bottom: 24px; }
+.pkg-price small { font-size: 0.9rem; color: var(--color-text-muted); font-family: var(--font-body); }
+.pkg-card ul { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; text-align: left; }
+.pkg-card ul li { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
+.pkg-card ul li svg { color: var(--color-primary); flex-shrink: 0; }
+.pkg-btn { width: 100%; justify-content: center; }
+
+.before-after-section { background: var(--color-primary-light); }
+.ba-card { position: relative; border-radius: var(--radius-md); overflow: hidden; aspect-ratio: 4/3.4; box-shadow: var(--shadow-soft); }
+.ba-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ba-after { opacity: 0; transition: opacity 0.4s ease; }
+.ba-after.show { opacity: 1; }
+.ba-label {
+  position: absolute; bottom: 12px; left: 12px; z-index: 2;
+  background: rgba(0,0,0,0.55); color: #fff;
+  padding: 5px 14px; border-radius: var(--radius-pill); font-size: 0.78rem; font-weight: 700;
+}
+
+.grooming-cta-inner {
+  display: flex; justify-content: space-between; align-items: center; gap: 30px; flex-wrap: wrap;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 46px 50px;
+}
+.grooming-cta-inner h2 { font-size: 1.6rem; margin-bottom: 8px; }

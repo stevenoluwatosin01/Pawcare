@@ -1,0 +1,20 @@
+.notfound {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 24px;
+  background: var(--color-primary-light);
+}
+.notfound-paw { font-size: 3rem; color: var(--color-primary); }
+.notfound h1 {
+  font-size: clamp(4rem, 12vw, 7rem);
+  color: var(--color-primary);
+  font-weight: 700;
+  line-height: 1;
+  margin: 10px 0;
+}
+.notfound h2 { font-size: 1.6rem; margin-bottom: 14px; }
+.notfound p { max-width: 460px; margin: 0 auto 30px; }
+.notfound-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }

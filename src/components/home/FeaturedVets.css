@@ -1,0 +1,34 @@
+.vet-card { text-align: center; }
+.vet-photo {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 3/3.4;
+  margin-bottom: 18px;
+}
+.vet-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.vet-card:hover .vet-photo img { transform: scale(1.06); }
+.vet-social {
+  position: absolute;
+  bottom: -50px;
+  left: 0; right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 0;
+  background: linear-gradient(0deg, rgba(0,0,0,0.55), transparent);
+  transition: bottom 0.35s ease;
+}
+.vet-card:hover .vet-social { bottom: 0; }
+.vet-social a {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  color: var(--color-primary-deep);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem;
+}
+.vet-card h3 { font-size: 1.05rem; margin-bottom: 4px; font-weight: 600; }
+.vet-position { display: block; font-size: 0.82rem; color: var(--color-text-muted); margin-bottom: 10px; }
+
+.vets-cta { text-align: center; margin-top: 46px; }

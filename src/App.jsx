@@ -1,58 +1,55 @@
-import React from "react";
-import Navbar from "./components/Navbar";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Home from "./Home";
-import Services from "./components/Pages/Services";
-import Login from "./components/Pages/Login";
-import Contact from "./components/Pages/Contact";
-import SliderClassic from "./components/Pages/SliderClassic";
+import { useEffect, useState, Suspense, lazy } from "react";
+import { Routes, Route } from "react-router-dom";
+import AOS from "aos";
+import "aos/dist/aos.css";
+import Layout from "./components/layout/Layout.jsx";
+import LoadingScreen from "./components/common/LoadingScreen.jsx";
 
-import Alumini from "./components/Pages/Alumini";
-import About from "./components/Pages/About";
-import Newsroom from "./components/Pages/Newsroom";
-import SingleNews from "./components/Pages/SingleNews";
-import Docs1 from "./components/Pages/Docs1";
-import Docs2 from "./components/Pages/Docs2";
-import Colors from "./components/Pages/Colors";
-import Buttons from "./components/Pages/Buttons";
-import Grids from "./components/Pages/Grids";
-import Purchase from "./components/Pages/Purchase";
-import StaticHeader from "./components/Pages/StaticHeader";
-import Registration from "./components/Pages/Registration";
+const Home = lazy(() => import("./pages/Home.jsx"));
+const About = lazy(() => import("./pages/About.jsx"));
+const Services = lazy(() => import("./pages/Services.jsx"));
+const Adoption = lazy(() => import("./pages/Adoption.jsx"));
+const Grooming = lazy(() => import("./pages/Grooming.jsx"));
+const Doctors = lazy(() => import("./pages/Doctors.jsx"));
+const Booking = lazy(() => import("./pages/Booking.jsx"));
+const Testimonials = lazy(() => import("./pages/Testimonials.jsx"));
+const Gallery = lazy(() => import("./pages/Gallery.jsx"));
+const Blog = lazy(() => import("./pages/Blog.jsx"));
+const BlogPost = lazy(() => import("./pages/BlogPost.jsx"));
+const Contact = lazy(() => import("./pages/Contact.jsx"));
+const NotFound = lazy(() => import("./pages/NotFound.jsx"));
 
-const App = () => {
+export default function App() {
+  const [firstLoad, setFirstLoad] = useState(true);
+
+  useEffect(() => {
+    AOS.init({ duration: 700, once: true, offset: 60, easing: "ease-out-cubic" });
+    const t = setTimeout(() => setFirstLoad(false), 1200);
+    return () => clearTimeout(t);
+  }, []);
+
   return (
-    <BrowserRouter>
-      <>
-        <Navbar />
+    <>
+      {firstLoad && <LoadingScreen />}
+      <Suspense fallback={<div style={{ minHeight: "60vh" }} />}>
         <Routes>
-          {/* home route */}
-          <Route path="/" element={<Home />} />
-          <Route path="/slider header" element={<SliderClassic />} />
-          <Route path="/static header" element={<StaticHeader />}></Route>
-
-          {/* pages route */}
-          <Route path="/services" element={<Services />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/about me" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/alumini" element={<Alumini />}></Route>
-          <Route path="/newsroom" element={<Newsroom />}></Route>
-          <Route path="/singlenews" element={<SingleNews />}></Route>
-          <Route path="/registration" element={<Registration />}></Route>
-          {/* docs route */}
-          <Route path="/docs2" element={<Docs2 />}></Route>
-          <Route path="/docs1" element={<Docs1 />}></Route>
-          {/* element docs */}
-          <Route path="/colors" element={<Colors />}></Route>
-          <Route path="/buttons" element={<Buttons />}></Route>
-          <Route path="/grids" element={<Grids />}></Route>
-          {/* purchase route */}
-          <Route path="/purchase" element={<Purchase />}></Route>
+          <Route element={<Layout />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/adoption" element={<Adoption />} />
+            <Route path="/grooming" element={<Grooming />} />
+            <Route path="/doctors" element={<Doctors />} />
+            <Route path="/booking" element={<Booking />} />
+            <Route path="/testimonials" element={<Testimonials />} />
+            <Route path="/gallery" element={<Gallery />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:id" element={<BlogPost />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
         </Routes>
-      </>
-    </BrowserRouter>
+      </Suspense>
+    </>
   );
-};
-
-export default App;
+}

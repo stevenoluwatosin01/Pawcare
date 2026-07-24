@@ -1,0 +1,16 @@
+.blog-post-hero { height: 46vh; margin-top: var(--nav-height); overflow: hidden; }
+.blog-post-hero img { width: 100%; height: 100%; object-fit: cover; }
+.blog-post-body { max-width: 760px; padding-top: 50px; padding-bottom: 90px; }
+.back-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--color-primary); margin-bottom: 20px; font-size: 0.9rem; }
+.blog-post-body h1 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); margin: 14px 0 18px; }
+.blog-post-meta { display: flex; gap: 20px; margin-bottom: 34px; }
+.blog-post-meta span { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--color-text-muted); }
+.blog-post-content p { font-size: 1.02rem; margin-bottom: 20px; }
+.blog-post-content h3 { font-size: 1.2rem; margin: 30px 0 16px; }
+.blog-post-content ul { list-style: disc; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; color: var(--color-text-muted); }
+
+.related-posts { margin-top: 60px; padding-top: 40px; border-top: 1px solid var(--color-border); }
+.related-posts h4 { margin-bottom: 24px; font-size: 1.1rem; }
+.related-card { display: block; border-radius: var(--radius-md); overflow: hidden; }
+.related-card img { width: 100%; height: 120px; object-fit: cover; }
+.related-card p { padding: 12px 4px 0; font-size: 0.85rem; font-weight: 700; color: var(--color-text); }
